@@ -1,0 +1,16 @@
+[package]
+name = "cursor_esp_32_c6"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+esp-bootloader-esp-idf = { version = "0.4.0", features = ["esp32c6"] }
+esp-hal = { version = "1", features = ["esp32c6", "unstable"] } # <-- enable unstable for esp_hal::delay
+esp-println = { version = "0.16.1", default-features = false, features = ["esp32c6", "uart"] }
+esp-backtrace = { version = "0.18.1", default-features = false, features = ["esp32c6", "panic-handler", "println"] }
+embedded-hal = "1.0.0"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
